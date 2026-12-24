@@ -12,10 +12,10 @@ import footer from './sections/footer.mjs';
 const skip = { en: 'Skip to content', es: 'Ir al contenido' };
 
 // Each section receives the language and returns its own HTML.
-export const renderPage = lang => `<!doctype html>
+export const renderPage = (lang, options) => `<!doctype html>
 <html lang="${lang}">
   <head>
-    ${head(lang)}
+    ${head(lang, options)}
     <script src="/app.js" defer></script>
   </head>
   <body>
@@ -30,10 +30,10 @@ export const renderPage = lang => `<!doctype html>
 `;
 
 // The root address sends visitors to their language: ?lang, then the saved choice, then the browser.
-export const renderRoot = () => `<!doctype html>
+export const renderRoot = options => `<!doctype html>
 <html lang="en">
   <head>
-    ${head('en')}
+    ${head('en', { ...options, path: '/' })}
     <script>
       (function () {
         var params = new URLSearchParams(location.search), choice = params.get('lang'), saved;

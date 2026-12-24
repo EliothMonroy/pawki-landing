@@ -1,7 +1,8 @@
 // Writes the static pages and stylesheet into dist/. No dependencies.
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { languages, site } from '../src/site.mjs';
 import { renderPage, renderRoot } from '../src/page.mjs';
+import { robots, sitemap } from '../src/head.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
 const styles = new URL('../src/styles/', import.meta.url);
@@ -17,4 +18,11 @@ for (const lang of languages) {
 }
 await writeFile(new URL('index.html', dist), renderRoot());
 console.log(`Built ${languages.map(lang => `/${lang}/`).join(', ')} and /`);
-if (!site.url) console.warn('Set the public address in src/site.mjs (or SITE_URL) before publishing.');
+
+// Both files need the public address; without it, remove any left over from an earlier build.
+for (const [name, render] of [['sitemap.xml', sitemap], ['robots.txt', robots]]) {
+  const file = new URL(name, dist);
+  if (site.url) await writeFile(file, render(site.url));
+  else await rm(file, { force: true });
+}
+if (!site.url) console.warn('No public address, so the preview image, canonical and language links, sitemap.xml and robots.txt are left out. Set SITE_URL (or the address in src/site.mjs) before publishing.');
