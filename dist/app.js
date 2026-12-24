@@ -1,4 +1,4 @@
-// Pages are complete without this file. It adds the theme picker and remembers the chosen language.
+// Pages are complete without this file. It adds the theme picker, remembers the chosen language, and copies the email address.
 (() => {
   const icons = {
     light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
@@ -21,4 +21,24 @@
     remember(link.dataset.lang);
     link.hash = location.hash; // Stay on the same section in the other language.
   }));
+
+  const copyButton = document.querySelector('[data-copy-email]');
+  if (copyButton) {
+    const address = document.querySelector('.contact-email');
+    const status = document.querySelector('.copy-status');
+    let clearStatus;
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+      let message = copyButton.dataset.copied;
+      try {
+        await navigator.clipboard.writeText(address.textContent);
+      } catch {
+        getSelection().selectAllChildren(address); // No clipboard: leave it ready to copy by hand.
+        message = copyButton.dataset.selected;
+      }
+      clearTimeout(clearStatus);
+      status.textContent = message;
+      clearStatus = setTimeout(() => { status.textContent = ''; }, 5000);
+    });
+  }
 })();

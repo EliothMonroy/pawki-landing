@@ -1,0 +1,149 @@
+.header-actions {
+  display:flex;
+  gap:16px;
+  align-items:center;
+}
+.language {
+  display:flex;
+  align-items:center;
+  font-size:.75rem;
+  gap:1px;
+}
+.language a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 8px;
+  font-size:.875rem;
+  color:var(--muted);
+}
+.language a[aria-current] {
+  color:var(--ink);
+  font-weight:700;
+}
+.language>span {
+  opacity:.4;
+}
+/* Icon only: the native select sits invisible on top of the icon. */
+.theme-picker {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  flex-shrink:0;
+  border:1px solid var(--line);
+  border-radius:5px;
+  background:var(--surface);
+  color:var(--ink);
+}
+.theme-picker:focus-within {
+  outline:3px solid var(--accent);
+  outline-offset:5px;
+}
+.theme-icon {
+  display:flex;
+  pointer-events:none;
+  color:var(--accent);
+}
+.theme-icon svg {
+  width:20px;
+  height:20px;
+}
+.theme-picker select {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  padding:0;
+  opacity:0;
+}
+.theme-picker option {
+  background:var(--surface);
+  color:var(--ink);
+}
+.header-contact {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  min-height:44px;
+  padding:0 20px;
+  border-radius:5px;
+  background:var(--accent);
+  color:var(--on-accent);
+  font-size:.875rem;
+  font-weight:650;
+  white-space:nowrap;
+  transition:transform .2s;
+}
+.header-contact:hover {
+  transform:translateY(-2px);
+}
+.header-contact svg {
+  width:18px;
+  height:18px;
+}
+/* Keep menu labels on one line until the menu gets its own row. */
+.main-nav a {
+  white-space:nowrap;
+}
+@media(min-width:801px) and (max-width:960px) {
+  .site-header, .main-nav {
+    gap:18px;
+  }
+  .header-contact svg {
+    display:none;
+  }
+}
+@media(max-width:800px) {
+  .header-actions {
+    margin-left:auto;
+    gap:8px;
+  }
+}
+@media(max-width:600px) {
+  .header-contact {
+    padding:0 14px;
+  }
+  .header-contact svg {
+    display:none;
+  }
+}
+@media(max-width:420px) {
+  .site-header.wrap {
+    column-gap:8px;
+  }
+  .site-header .brand {
+    gap:6px;
+  }
+  .site-header .brand>span {
+    font-size:1.35rem;
+  }
+  .site-header .brand-mark {
+    width:30px;
+    height:30px;
+  }
+  .site-header .header-actions {
+    gap:4px;
+  }
+  .language a {
+    padding:0 5px;
+  }
+  .theme-picker:focus-within {
+    outline-offset:1px;
+  }
+  .header-contact {
+    padding:0 10px;
+  }
+}
+@media(max-width:380px) {
+  .site-header .brand>span {
+    font-size:1.25rem;
+  }
+  .site-header .brand-mark {
+    width:28px;
+    height:28px;
+  }
+}

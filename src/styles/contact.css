@@ -1,0 +1,71 @@
+.contact {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px 64px;
+  padding-block:100px;
+}
+.contact-intro>p:not(.eyebrow) {
+  color:var(--muted);
+  max-width:470px;
+  margin-top:20px;
+}
+.contact-actions {
+  display:flex;
+  flex-direction:column;
+  flex:0 1 380px;
+  min-width:0;
+}
+.contact-label {
+  margin-top:24px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  font-size:.75rem;
+  color:var(--muted);
+}
+.contact-address {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 16px;
+  min-height:44px;
+  margin-top:4px;
+}
+.contact-email {
+  font-size:1rem;
+  font-weight:600;
+  overflow-wrap:anywhere;
+  user-select:all;
+}
+.copy-email {
+  min-height:44px;
+  padding:8px 14px;
+  border:1px solid var(--line);
+  border-radius:5px;
+  background:var(--surface);
+  font-size:.8125rem;
+}
+.copy-email[hidden] {
+  display:none;
+}
+.copy-email:hover {
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.copy-status {
+  min-height:1.7em;
+  margin-top:6px;
+  font-size:.8125rem;
+  color:var(--accent);
+}
+@media(max-width:800px) {
+  .contact {
+    display:block;
+    padding-block:65px;
+  }
+  .contact-actions {
+    max-width:420px;
+    margin-top:30px;
+  }
+}
