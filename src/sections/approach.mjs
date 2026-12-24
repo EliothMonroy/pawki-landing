@@ -1,6 +1,20 @@
 const copy = {
-  en: { eyebrow: 'OUR APPROACH', title: 'A clear path from<br>“what if” to launch.', steps: [['Understand', 'We start with your idea, your users, and the problem worth solving.'], ['Shape & build', 'We turn the essentials into a working product, with you involved at every step.'], ['Launch & evolve', 'We help you launch, learn from real use, and decide what comes next.']] },
-  es: { eyebrow: 'NUESTRA FORMA DE TRABAJAR', title: 'Un camino claro<br>de la idea al lanzamiento.', steps: [['Entender', 'Comenzamos con tu idea, tus usuarios y el problema que quieres resolver.'], ['Diseñar y construir', 'Convertimos lo esencial en un producto funcional, contigo en cada paso.'], ['Lanzar y evolucionar', 'Te acompañamos al lanzar, aprender del uso real y definir lo que sigue.']] },
+  en: {
+    eyebrow: 'HOW WE WORK', title: 'You see the work<br>at every step.',
+    steps: [
+      ['Understand', 'You tell us how you work today and what slows you down. You get a proposal that says what we would build first, and its price, before any work starts.'],
+      ['Build', 'We start with the smallest version that is useful. You try the parts as they are ready and tell us what to change.'],
+      ['Launch and adjust', 'You start using it with your real orders and data. Together we see what works and what gets in the way, and agree on what comes next.'],
+    ],
+  },
+  es: {
+    eyebrow: 'CÓMO TRABAJAMOS', title: 'Ves el avance<br>en cada paso.',
+    steps: [
+      ['Entender', 'Nos cuentas cómo trabajas hoy y qué te frena. Antes de empezar, recibes una propuesta que dice qué construiríamos primero y cuánto cuesta.'],
+      ['Construir', 'Empezamos con la versión más pequeña que ya te sirva. Pruebas cada parte cuando está lista y nos dices qué cambiar.'],
+      ['Lanzar y ajustar', 'Empiezas a usarlo con tus pedidos y datos reales. Juntos vemos qué funciona y qué estorba, y acordamos qué sigue.'],
+    ],
+  },
 };
 
 export default lang => {

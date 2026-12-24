@@ -1,0 +1,31 @@
+.about {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:110px;
+  align-items:start;
+}
+.about>* {
+  min-width:0;
+}
+.about-text p {
+  max-width:520px;
+  font-size:1.0625rem;
+  color:var(--muted);
+}
+.about-text p:first-child {
+  color:var(--ink);
+}
+.about-text p+p {
+  margin-top:18px;
+}
+@media(max-width:1100px) {
+  .about {
+    gap:55px;
+  }
+}
+@media(max-width:800px) {
+  .about {
+    grid-template-columns:1fr;
+    gap:26px;
+  }
+}

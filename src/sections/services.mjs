@@ -2,19 +2,19 @@ import { automation, mobile, web } from '../icons.mjs';
 
 const copy = {
   en: {
-    eyebrow: 'OUR EXPERTISE', title: 'The right technology.<br>The right outcome.', intro: 'From the app in your customer’s hand to the systems behind your business.',
+    eyebrow: 'WHAT WE BUILD', title: 'Software for the work<br>you do every day.', intro: 'An app for your customers or your team, a system you open in the browser, or a fix for the task you still do by hand.',
     cards: [
-      { title: 'Mobile applications', description: 'Thoughtful iOS and Android experiences that put your customers first, wherever they are.', tags: 'iOS & Android · Cross-platform' },
-      { title: 'Web applications', description: 'Fast, intuitive web products that turn complex ideas into experiences people enjoy using.', tags: 'Web platforms · Business tools' },
-      { title: 'AI & automation', description: 'Connect your tools, simplify repetitive work, and apply AI where it makes a meaningful difference.', tags: 'Connected workflows · Applied AI' },
+      { title: 'Mobile apps', description: 'Your customers place orders from their phone. Your team checks stock next to the shelf, or marks a delivery as done at the door.', tags: 'iOS and Android' },
+      { title: 'Web apps', description: 'See today’s orders, what is left in stock and where each delivery is, all in one place. Reports come from the same data, so nobody puts them together by hand.', tags: 'Orders · Stock · Reports' },
+      { title: 'AI and automation', description: 'Stop copying data from one tool to another. A new order can update your stock and your spreadsheet on its own. AI can read invoices or draft replies for you to check.', tags: 'Your current tools · AI where it helps' },
     ],
   },
   es: {
-    eyebrow: 'NUESTRA ESPECIALIDAD', title: 'La tecnología indicada.<br>El resultado que buscas.', intro: 'Desde la app que usa tu cliente hasta los sistemas que mueven tu negocio.',
+    eyebrow: 'QUÉ CREAMOS', title: 'Software para el trabajo<br>de todos los días.', intro: 'Una app para tus clientes o tu equipo, un sistema que abres en el navegador, o una solución para eso que todavía haces a mano.',
     cards: [
-      { title: 'Aplicaciones móviles', description: 'Experiencias para iOS y Android pensadas para tus clientes, dondequiera que estén.', tags: 'iOS y Android · Multiplataforma' },
-      { title: 'Aplicaciones web', description: 'Productos web ágiles e intuitivos que convierten ideas complejas en experiencias fáciles de usar.', tags: 'Plataformas web · Herramientas de negocio' },
-      { title: 'IA y automatización', description: 'Conectamos tus herramientas, simplificamos el trabajo repetitivo y aplicamos IA donde aporta valor.', tags: 'Flujos conectados · IA aplicada' },
+      { title: 'Apps móviles', description: 'Tus clientes hacen pedidos desde su celular. Tu equipo revisa el inventario junto al estante, o marca una entrega como hecha en la puerta.', tags: 'iOS y Android' },
+      { title: 'Apps web', description: 'Mira en un solo lugar los pedidos de hoy, lo que queda en inventario y por dónde va cada entrega. Los reportes salen de esos mismos datos, sin armarlos a mano.', tags: 'Pedidos · Inventario · Reportes' },
+      { title: 'IA y automatización', description: 'Deja de copiar datos de una herramienta a otra. Un pedido nuevo puede actualizar tu inventario y tu hoja de cálculo automáticamente. La IA puede leer facturas o preparar respuestas para que las revises.', tags: 'Tus herramientas actuales · IA donde ayuda' },
     ],
   },
 };
