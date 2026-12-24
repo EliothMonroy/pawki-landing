@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap');
-
 :root {
   font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   color:var(--ink);
@@ -26,7 +24,6 @@
   --outcome-line:#cdd7ee;
   --outcome-ink:#344a83;
   --approach-bg:#eef1f7;
-  --dialog-backdrop:#09142a99;
   --display:'Manrope',sans-serif;
 }
 html[data-theme="dark"] {
@@ -51,7 +48,6 @@ html[data-theme="dark"] {
   --outcome-line:#4a5e87;
   --outcome-ink:#c4d2ff;
   --approach-bg:#141d2e;
-  --dialog-backdrop:#020611b3;
 }
 * {
   box-sizing:border-box;
@@ -246,15 +242,15 @@ section, article {
   font-size:.75rem;
   gap:1px;
 }
-.language button {
-  border:0;
-  background:none;
+.language a {
+  display:inline-flex;
+  align-items:center;
   min-height:44px;
   padding:0 8px;
   font-size:.875rem;
   color:var(--muted);
 }
-.language button[aria-pressed=true] {
+.language a[aria-current] {
   color:var(--ink);
   font-weight:700;
 }
@@ -486,7 +482,6 @@ section, article {
 }
 .card-top {
   display:flex;
-  justify-content:space-between;
   align-items:center;
   margin-bottom:35px;
   color:var(--accent);
@@ -494,10 +489,6 @@ section, article {
 .card-top svg {
   width:30px;
   height:30px;
-}
-.card-top>span {
-  font-size:.75rem;
-  color:var(--muted);
 }
 .service-card>p {
   font-size:1rem;
@@ -579,36 +570,6 @@ section, article {
 .site-footer>small {
   margin-left:auto;
   font-size:.75rem;
-}
-dialog {
-  color:var(--ink);
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:40px;
-  max-width:500px;
-  width:calc(100% - 32px);
-}
-dialog::backdrop {
-  background:var(--dialog-backdrop);
-  backdrop-filter:blur(5px);
-}
-dialog h2 {
-  font-size:2.1rem;
-}
-dialog>p:not(.eyebrow) {
-  margin:20px 0 28px;
-  color:var(--muted);
-}
-.dialog-close {
-  position:absolute;
-  right:12px;
-  top:9px;
-  background:none;
-  border:0;
-  font-size:28px;
-  width:44px;
-  height:44px;
 }
 @media(min-width:1600px) {
   .hero {
