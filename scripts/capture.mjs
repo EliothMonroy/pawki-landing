@@ -11,11 +11,8 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 // The phone frame keeps its thin outline; everything around it becomes transparent.
 const phoneStyle = 'html,body,#demo-app,.phone-stage,.delivery-demo,.mobile-demo{background:transparent!important}.phone-frame{box-shadow:none!important}';
 
-// The demo wraps the inventory total onto two lines at this width; keep it on one in the photograph.
-const inventoryStyle = '.summary-card>strong{font-size:22px!important;white-space:nowrap}';
-
 const demos = {
-  inventory: { path: '/demos/inventory/index.html', viewport: { width: 1100, height: 900 }, selector: '.inventory-app', quality: 72, style: inventoryStyle },
+  inventory: { path: '/demos/inventory/index.html', viewport: { width: 1100, height: 900 }, selector: '.inventory-app', quality: 72, style: '' },
   delivery: {
     path: '/demos/delivery/index.html', viewport: { width: 600, height: 900 }, selector: '.phone-frame', quality: 82, phone: true, style: phoneStyle,
     // Start the 40 second journey and photograph it about halfway.
@@ -52,8 +49,7 @@ try {
         const file = `${name}-${lang}-${theme}.webp`;
         await writeFile(new URL(file, assets), image);
         console.log(`${file}  ${clip.width * 2}x${clip.height * 2}  ${Math.round(image.length / 1024)} KB`);
-        const errors = page.errors.filter(error => !error.endsWith('/favicon.ico'));
-        if (errors.length) throw new Error(`${file}: ${errors.join('\n')}`);
+        if (page.errors.length) throw new Error(`${file}: ${page.errors.join('\n')}`);
         await page.close();
       }
     }

@@ -20,7 +20,13 @@ The root address forwards visitors to their language: `?lang=` first, then the c
 
 ## Publishing
 
-Run `npm run build` and serve `dist/` as the site root on any static host. No install step is needed.
+Run `SITE_URL=https://your-domain npm run build` and serve `dist/` as the site root on any static host. No install step is needed.
+
+`SITE_URL` is the public address. Without it the site works, but the link preview image, canonical and language links, `sitemap.xml`, and `robots.txt` are left out. It can also be set permanently in `src/site.mjs`.
+
+## Images
+
+`npm run capture` photographs the demos for the landing page and `npm run og-image` renders the link preview images. Run both after changing a demo or the headline. They need Chrome, and take about two minutes.
 
 ## Checking changes
 

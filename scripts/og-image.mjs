@@ -50,9 +50,7 @@ try {
     await demo.goto(`http://127.0.0.1:${server.address().port}/demos/inventory/index.html?lang=${lang}`);
     const screenshot = path.join(work, `demo-${lang}.png`);
     await writeFile(screenshot, await demo.screenshot({ selector: '.inventory-app' }));
-    // The demo pages declare no icon, so Chrome's own favicon request is expected to miss.
-    const errors = demo.errors.filter(error => !error.endsWith('/favicon.ico'));
-    if (errors.length) throw new Error(`The inventory demo failed:\n${errors.join('\n')}`);
+    if (demo.errors.length) throw new Error(`The inventory demo failed:\n${demo.errors.join('\n')}`);
     await demo.close();
 
     const file = path.join(work, `og-${lang}.html`);

@@ -6,7 +6,7 @@ export const getLang = () => language;
 export const t = (en,es) => language === 'es' ? es : en;
 export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export const number = value => new Intl.NumberFormat(language === 'es' ? 'es-MX' : 'en-US').format(value);
-export const money = value => new Intl.NumberFormat(language === 'es' ? 'es-MX' : 'en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(value);
+export const money = value => new Intl.NumberFormat(language === 'es' ? 'es-MX' : 'en-US',{style:'currency',currency:'USD',currencyDisplay:'narrowSymbol',maximumFractionDigits:2}).format(value);
 export function link(path) { return `${path}${path.includes('?') ? '&' : '?'}lang=${language}`; }
 const paths = {
   box:'<path d="m12 3 9 5v9l-9 5-9-5V8l9-5Z"/><path d="m3 8 9 5 9-5M12 13v9M7.5 5.5l9 5"/>',
