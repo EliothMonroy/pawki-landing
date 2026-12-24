@@ -8,6 +8,7 @@
     "dev": "node scripts/build.mjs && node scripts/serve.mjs",
     "check": "node scripts/check.mjs",
     "og-image": "node scripts/og-image.mjs",
+    "capture": "node scripts/capture.mjs",
     "test": "node scripts/build.mjs && node --test"
   }
 }

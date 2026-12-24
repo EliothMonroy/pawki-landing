@@ -1,0 +1,129 @@
+/* Screenshots ship in both themes; without JavaScript there is no data-theme, so light shows. */
+.shot {
+  display:block;
+  width:100%;
+  height:auto;
+}
+.shot-dark, html[data-theme="dark"] .shot-light {
+  display:none;
+}
+html[data-theme="dark"] .shot-dark {
+  display:block;
+}
+.demos {
+  border-top:1px solid var(--line);
+}
+.demo-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.9fr) repeat(2,minmax(0,1fr));
+  gap:22px;
+}
+.demo-card {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface);
+  transition:border-color .2s;
+}
+.demo-card:hover {
+  border-color:var(--accent);
+}
+.demo-card:has(.demo-open:focus-visible) {
+  outline:3px solid var(--accent);
+  outline-offset:4px;
+}
+/* Every screenshot rises from the bottom edge of its stage. */
+.demo-stage {
+  height:400px;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+  background:var(--approach-bg);
+}
+.demo-stage .shot {
+  transition:transform .25s;
+}
+.demo-card:hover .shot {
+  transform:translateY(-6px);
+}
+.demo-card-inventory .demo-stage {
+  position:relative;
+}
+.demo-card-inventory .shot {
+  position:absolute;
+  top:40px;
+  left:32px;
+  width:max(calc(100% - 32px),550px);
+  max-width:none;
+  border:1px solid var(--line);
+  border-radius:10px 0 0;
+  box-shadow:0 18px 40px -24px #10204a66;
+}
+.demo-card-delivery .shot, .demo-card-mobile .shot {
+  width:min(216px,calc(100% - 40px));
+  margin:32px auto 0;
+}
+.demo-text {
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:22px 24px 24px;
+}
+.demo-text p {
+  margin:8px 0 18px;
+  color:var(--muted);
+  font-size:.9375rem;
+  line-height:1.65;
+  text-wrap:pretty;
+}
+.demo-open {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-top:auto;
+  color:var(--accent);
+  font-size:.875rem;
+  font-weight:650;
+}
+.demo-open svg {
+  width:18px;
+  height:18px;
+}
+/* The link stretches over the card, so the whole card is one target. */
+.demo-open::after {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  content:'';
+}
+.demo-open:focus-visible {
+  outline:none;
+}
+@media(max-width:1100px) {
+  .demo-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+  }
+  .demo-card-inventory {
+    grid-column:1/-1;
+  }
+}
+@media(max-width:600px) {
+  .demo-grid {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .demo-card-inventory .demo-stage {
+    height:300px;
+  }
+  .demo-card-inventory .shot {
+    top:28px;
+    left:22px;
+    width:480px;
+  }
+  .demo-stage {
+    height:360px;
+  }
+}
