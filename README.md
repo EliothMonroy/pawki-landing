@@ -20,9 +20,16 @@ The root address forwards visitors to their language: `?lang=` first, then the c
 
 ## Publishing
 
-Run `SITE_URL=https://your-domain npm run build` and serve `dist/` as the site root on any static host. No install step is needed.
+Every push to `main` is tested and then published to GitHub Pages by `.github/workflows/pages.yml`. Publishing is skipped until the setup below is done:
 
-`SITE_URL` is the public address. Without it the site works, but the link preview image, canonical and language links, `sitemap.xml`, and `robots.txt` are left out. It can also be set permanently in `src/site.mjs`.
+1. In the repository's **Settings → Pages**, set the source to **GitHub Actions** and enter the custom domain.
+2. In **Settings → Secrets and variables → Actions → Variables**, add `SITE_URL` with the full address, e.g. `https://example.com`. It must match the custom domain.
+3. Point the domain's DNS at GitHub Pages, then turn on **Enforce HTTPS** once GitHub offers it.
+4. Run the **Pages** workflow from the Actions tab, or push to `main`.
+
+The site needs its own domain: its links start at `/`, so it does not work under `github.io/pawki-landing/`.
+
+To publish elsewhere, run `SITE_URL=https://your-domain npm run build` and serve `dist/` as the site root. Without `SITE_URL` the site works, but the link preview image, canonical and language links, `sitemap.xml`, and `robots.txt` are left out.
 
 ## Images
 
